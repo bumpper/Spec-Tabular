@@ -233,7 +233,9 @@ a { color: var(--accent); }
 .session { font: 10.5px/1.55 var(--font-mono); color: var(--faint); letter-spacing: .015em; overflow-wrap: anywhere; }
 .session b { color: var(--text); font-weight: 600; }
 .session .sep { opacity: .5; padding: 0 1px; }
-.sidebar-state { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; }
+.session .sline { display: block; }
+.session .sline + .sline { margin-top: 5px; }
+.sidebar-state { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .sidebar-actions { display: flex; align-items: center; gap: 8px; }
 .sidebar-actions .btn { flex: 1 1 0; justify-content: center; }
 .livechip {
@@ -1477,11 +1479,10 @@ async function detectSpecs() {
   if (line) {
     line.textContent = '';
     line.append(
-      h('span', {}, 'Running '), h('b', {}, os.name + (os.version ? ' ' + os.version : '')),
-      h('span', { class: 'sep' }, '·'),
-      h('b', {}, browser.name + (browser.version ? ' ' + browser.version : '')),
-      h('span', { class: 'sep' }, '·'),
-      h('span', {}, (high.architecture || 'architecture n/a') + (state.specs.cpu.cores ? ' · ' + state.specs.cpu.cores + ' logical processors' : ''))
+      h('span', { class: 'sline' }, h('b', {}, os.name + (os.version ? ' ' + os.version : ''))),
+      h('span', { class: 'sline' }, h('b', {}, browser.name + (browser.version ? ' ' + browser.version : ''))),
+      h('span', { class: 'sline' }, high.architecture || 'architecture n/a'),
+      state.specs.cpu.cores ? h('span', { class: 'sline' }, state.specs.cpu.cores + ' logical processors') : null
     );
     line.title = ua;
   }
