@@ -8,7 +8,7 @@
 <!-- Enhanced Meta Tags -->
 <meta name="Rating" content="general">
 <meta name="DESCRIPTION" content="Free web-based system information and task manager. Detect OS, browser, CPU, GPU, memory, display, and network, then test download, upload, and ping speed.">
-<meta name="KEYWORDS" content="web-based system information, online task manager, system information, system specs, computer resource, OS detection, browser detection, CPU cores, GPU detection, memory, display specs, storage quota, battery status, network speed test, ping test, benchmark, hardware report, system report, TMOG, spec-tabular">
+<meta name="KEYWORDS" content="web-based system information, online task manager, system information, system specs, computer resource, OS detection, browser detection, CPU cores, GPU detection, memory, display specs, storage quota, battery status, network speed test, ping test, benchmark, hardware report, system report, spec-tabular">
 <meta name="author" content="Radius.Center">
 <meta name="distribution" content="Global">
 <meta name="robots" content="FOLLOW,INDEX">
@@ -39,7 +39,6 @@
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "Spec-Tabular",
-  "alternateName": "TMOG Web",
   "description": "Free web-based system information and task manager that detects your operating system, browser, hardware, display, storage, battery, and network, and measures download, upload, and ping performance.",
   "url": "https://radius.center/spec-tabular/spec-tabular.html",
   "applicationCategory": "UtilitiesApplication",
@@ -65,7 +64,7 @@
     "Terminal-style local command runner",
     "Print or save a system report"
   ],
-  "keywords": ["web-based system information", "online task manager", "system specs", "OS detection", "browser detection", "CPU", "GPU", "memory", "benchmark", "speed test", "ping test", "TMOG"],
+  "keywords": ["web-based system information", "online task manager", "system specs", "OS detection", "browser detection", "CPU", "GPU", "memory", "benchmark", "speed test", "ping test"],
   "genre": ["System Information", "Utilities", "Benchmarking"]
 }
 </script>
@@ -73,7 +72,7 @@
 <link rel="SHORTCUT ICON" href="favicon.png">
 <style>
 /* ============================================================
-   TMOG·WEB / Spec-Tabular — instrument panel
+   Spec-Tabular — instrument panel
    ============================================================ */
 :root {
   --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
@@ -5708,7 +5707,7 @@ function reportGroups() {
     ['Protocol', location.protocol, 'browser'],
     ['Session start', fmtTime(state.sessionStart), 'performance.timeOrigin'],
     ['Generation', String(state.generation), 'sampler counter'],
-    ['Tool', 'Spec-Tabular · TMOG Web', 'unofficial homage']
+    ['Tool', 'Spec-Tabular', 'this page']
   ] });
   groups.push({ name: 'Operating system', rows: [
     ['Name', s.os.name, s.os.source],
@@ -5854,7 +5853,7 @@ function reportToText(data) {
   const lines = [];
   lines.push('SPEC-TABULAR · SYSTEM AND BROWSER REPORT');
   lines.push('Generated: ' + data.generated);
-  lines.push('Unofficial web homage to TMOG (tmog.org). Measured locally; not an OS task manager.');
+  lines.push('Measured locally; not an OS task manager.');
   lines.push('');
   for (const group of data.groups) {
     lines.push('==== ' + group.name.toUpperCase() + ' ====');
